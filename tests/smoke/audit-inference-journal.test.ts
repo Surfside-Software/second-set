@@ -7,9 +7,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { journalFormat, openReviewJournal } from "../../backend/inference/journal.ts";
 
-/** Read the identity rows a journal file holds, or none when its table was never committed. */
+/**
+ * Read the identity rows a journal file holds, or none when its table was never committed.
+ * Opens read-write without create: macOS's system SQLite, which bun:sqlite loads there, cannot
+ * open a WAL database read-only once its -wal and -shm files were removed on close.
+ */
 function identity(filename: string) {
-  const database = new Database(filename, { readonly: true });
+  const database = new Database(filename, { readwrite: true });
 
   try {
     const table = database
