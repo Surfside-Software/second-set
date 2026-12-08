@@ -70,7 +70,12 @@ test("the PDF worker gets only its asset paths and system variables, never backe
   expect(Object.values(environment)).not.toContain("sk-not-for-pdf-parsers");
   expect(environment.SECOND_SET_PDFJS_ASSETS).toBe(assetsRoot);
   expect(environment.NAPI_RS_NATIVE_LIBRARY_PATH).toBe(nativeFile);
-  expect(environment.PATH).toBe(process.env.PATH ?? "");
+  // Windows names it `Path`, and its variables are case-insensitive.
+  const workerPath = Object.entries(environment).find(
+    ([name]) => name.toUpperCase() === "PATH",
+  )?.[1];
+
+  expect(workerPath).toBe(process.env.PATH);
 });
 
 test("a response line split across many pipe chunks, with output after it, decodes once", async () => {
