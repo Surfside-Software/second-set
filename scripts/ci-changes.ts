@@ -53,6 +53,7 @@ export const platformSensitivePaths = [
   "backend/cloud/transfer.ts",
   "backend/review/package-files.ts",
   "backend/review/packages.ts",
+  "backend/inference/journal.ts",
   "package.json",
   "bun.lock",
   ".bun-version",
@@ -84,6 +85,7 @@ export const platformSensitivePaths = [
   "tests/smoke/package-files.test.ts",
   "tests/smoke/pdf-assets.test.ts",
   "tests/smoke/rename.test.ts",
+  "tests/smoke/audit-inference-journal.test.ts",
 ] as const;
 
 /** What started the run, which fixes some lanes before any path is considered. */
