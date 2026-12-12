@@ -12,9 +12,9 @@ Read repos/effect/LLMS.md before writing Effect code. The matching source, tests
 and ai-docs are read-only references. Import from installed packages, never repos/.
 If references were skipped, run project-kit references after committing changes.
 
-Use the installed coding-standards skill. Parse external input with Effect
-Schema. Keep known failures typed, use application services and Layers, and make
-runtime ownership and cleanup explicit. Generic and Effect anti-slop rules are
+Parse external input with Effect Schema. Keep known failures typed, use
+application services and Layers, and make runtime ownership and cleanup
+explicit. Generic and Effect anti-slop rules are
 vendored in tools/oxlint/anti-slop; preserve local customizations when updating.
 
 ## Svelte and design
